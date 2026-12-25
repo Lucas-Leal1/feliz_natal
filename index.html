@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Um Natal para você</title>
+<meta name="claude:search" content="Cartão de Natal interativo em português para enviar a quem se quer bem. Tem um globo de neve para chacoalhar, um boneco de neve para montar, um jogo da memória e uma carta que se abre. Visual vermelho e festivo.">
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--vinho:#7d0f24;--verm:#b3172f;--creme:#fff6e0;--ouro:#ffd166;--verde:#14573f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--vinho);background-image:radial-gradient(circle,rgba(255,209,102,.35) 2px,transparent 3px),radial-gradient(circle,rgba(255,255,255,.2) 1.5px,transparent 2.5px),repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 18px,transparent 18px 36px),linear-gradient(var(--verm),var(--vinho));background-size:70px 70px,46px 46px,auto,100% 100%;color:var(--creme);font:600 17px/1.5 Nunito,system-ui,sans-serif;text-align:center}
+main{max-width:440px;margin:auto;padding:20px 16px}
+h1,h2{font-family:Lobster,cursive;font-weight:400;margin:0}
+h1{font-size:clamp(2.8rem,14vw,4.2rem);line-height:1.05;color:var(--ouro)}
+h2{font-size:2rem;margin-top:48px}
+button{font:800 1rem Nunito,system-ui,sans-serif;border:0;border-radius:30px;padding:11px 20px;margin:4px;background:var(--creme);color:var(--vinho);cursor:pointer}
+button:active{transform:scale(.94)}
+.luzes{display:flex;justify-content:space-around;border-top:3px solid var(--verde);margin-bottom:16px}
+.luzes i{width:12px;height:18px;border-radius:50%;background:var(--ouro);box-shadow:0 0 12px 3px currentColor;color:var(--ouro);animation:p 1s infinite alternate}
+.luzes i:nth-child(3n){background:#6fe3a5;color:#6fe3a5;animation-delay:.3s}
+.luzes i:nth-child(3n+1){background:#7cc8ff;color:#7cc8ff;animation-delay:.6s}
+@keyframes p{to{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.luzes i{animation:none}}
+.vidro{position:relative;width:290px;max-width:100%;margin:22px auto 0;aspect-ratio:1;z-index:1}
+.vidro::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse 22% 12% at 30% 18%,rgba(255,255,255,.7),transparent 70%);box-shadow:inset -14px -14px 34px rgba(190,225,255,.45),inset 8px 8px 20px rgba(255,255,255,.3)}
+#globo{width:100%;height:100%;border-radius:50%;border:6px solid transparent;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(#fff,#9fd4ff,#fff,#ffd166,#fff,#9fd4ff,#fff) border-box;display:block;cursor:pointer;box-shadow:0 0 25px rgba(180,225,255,.8),0 0 70px rgba(255,209,102,.45)}
+.base{position:relative;width:250px;max-width:90%;margin:-18px auto 18px;padding:22px 0 16px;background:linear-gradient(90deg,#3d1c0b,#9a5527 45%,#3d1c0b);border-top:8px solid #ffd166;border-bottom:8px solid #c8962e;color:#ffe9ad;font:1.6rem Lobster,cursive;text-shadow:0 2px 3px #000;border-radius:16px 16px 34px 34px;box-shadow:0 14px 24px rgba(0,0,0,.45)}
+.base::before{content:"🎀";position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:2rem}
+#boneco{width:100%;max-width:300px;background:linear-gradient(#17336b,#6f93c9);border:3px solid var(--ouro);border-radius:20px}
+#opcoes p{margin:12px 0 2px;color:var(--ouro);font-weight:800}
+#opcoes button{font-size:.9rem;padding:7px 13px;margin:3px}
+#opcoes button[aria-pressed=true]{background:var(--ouro);box-shadow:0 0 0 3px #fff}
+#entrega{width:100%;border:3px solid var(--ouro);border-radius:20px;display:block;margin:14px 0;cursor:pointer;touch-action:manipulation}
+#carta{background:var(--creme);color:#4a0c17;border-radius:16px;padding:20px;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+<div class="luzes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<h1>Feliz Natal!</h1>
+<p>Toque no globo para fazer nevar.</p>
+<div class="vidro"><canvas id="globo" width="280" height="280" aria-label="Globo de neve" tabindex="0"></canvas></div>
+<div class="base">Feliz Natal</div>
+<button id="abrir">Abrir minha carta 💌</button>
+<div id="carta" hidden>Entre tudo o que a vida me deu, ter você por perto é um dos presentes de que mais gosto. Neste Natal, quero que você saiba o quanto é importante para mim. Que a gente ainda divida muitas risadas, abraços e lembranças. Com todo o meu carinho ❤️</div>
+
+<h2>Monte o boneco de neve</h2>
+<p>Escolha cada detalhe do seu jeito.</p>
+<svg id="boneco" viewBox="0 0 240 280" role="img" aria-label="Seu boneco de neve"></svg>
+<div id="opcoes"></div>
+<button id="sortear">Surpreenda-me 🎲</button>
+
+<h2>Torre de presentes</h2>
+<p>Toque para empilhar.<br><b>🎁 Acerte 12 presentes e ganhe uma surpresa!</b></p>
+<canvas id="entrega" width="320" height="360" aria-label="Jogo de empilhar presentes" tabindex="0"></canvas>
+<p id="info" aria-live="polite">Capriche na mira ✨</p>
+<div id="premio" hidden style="background:#ffe3ec;color:#7d0f24;border:4px dashed #e8638a;border-radius:24px;padding:18px">
+<div style="font-size:4rem">🐧💞🐧</div>
+<h2 style="margin:0">Você ganhou!</h2>
+<p>Assim como os pinguins escolhem uma pedrinha para dar a alguém especial, essa aqui eu escolhi para você. 💎</p>
+<p><b>Vale 1 desejo: peça algo que você quer muito.</b><br>Sem data de validade. É só mostrar esta tela para mim.</p>
+</div>
+<p style="margin-top:40px">Com carinho, e um Feliz Natal! 🎄</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const g=$("globo"),c=g.getContext("2d");let forca=1;
+const flocos=Array.from({length:150},()=>({x:Math.random()*280,y:Math.random()*280,r:1+Math.random()*2.5}));
+function bola(x,y,r,cor){c.fillStyle=cor;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function forma(cor,p){c.fillStyle=cor;c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.fill()}
+function cena(t=0){const ceu=c.createLinearGradient(0,0,0,280);ceu.addColorStop(0,"#070b2e");ceu.addColorStop(.6,"#2b2f7a");ceu.addColorStop(1,"#c06c9c");c.fillStyle=ceu;c.fillRect(0,0,280,280);
+c.lineWidth=16;c.lineCap="round";[["rgba(90,255,190,.16)",70],["rgba(120,190,255,.14)",95],["rgba(220,130,255,.12)",120]].forEach(([cor,y],i)=>{c.strokeStyle=cor;c.beginPath();c.moveTo(0,y);c.bezierCurveTo(80,y-45+Math.sin(t/900+i)*18,180,y+40-Math.sin(t/900+i)*18,280,y-20);c.stroke()});
+for(let i=0;i<35;i++)bola((i*83)%280,(i*47)%150,.6+Math.abs(Math.sin(t/600+i)),"#fff");
+bola(205,62,42,"rgba(255,240,190,.15)");bola(205,62,28,"#fff0be");
+c.textAlign="center";c.font="22px sans-serif";const sx=(t/18)%400-60,sy=80+Math.sin(t/400)*10;c.fillText("🦌🦌🛷",sx,sy);
+bola(50,330,140,"#b9cdf0");bola(235,340,150,"#dbe7ff");
+[[38,185,"#b3172f"],[197,180,"#8a3d8f"]].forEach(([x,y,cor])=>{c.fillStyle=cor;c.fillRect(x,y,45,45);forma("#fff",[[x-8,y+3],[x+22,y-28],[x+53,y+3]]);c.fillStyle="#ffd166";c.fillRect(x+7,y+10,11,11);c.fillRect(x+27,y+10,11,11);c.fillRect(x+16,y+27,13,18)});
+[[30,225],[240,215]].forEach(([x,y])=>{for(let k=0;k<3;k++)forma("#0f4a38",[[x,y-70+k*18],[x-18-k*5,y-30+k*18],[x+18+k*5,y-30+k*18]]);bola(x,y-70,4,"#ffd166")});
+bola(140,330,100,"#fff");c.fillStyle="#6b3f22";c.fillRect(132,226,16,18);
+[[108,30,40],[132,42,80],[160,54,128],[190,64,178]].forEach(([y,w,topo],i)=>forma(i%2?"#167a52":"#12684a",[[140,i?y-60:108],[140-w,y+40],[140+w,y+40]]));
+[[134,138],[152,158],[122,170],[145,186],[165,198],[112,204],[135,212],[180,224],[100,226],[158,225]].forEach(([x,y],i)=>{const cor=["#ffd166","#ff5d73","#7cc8ff"][i%3];c.globalAlpha=.3+.2*Math.sin(t/250+i*2);bola(x,y,8,cor);c.globalAlpha=1;bola(x,y,3.5,cor)});
+c.font="28px sans-serif";c.fillText("⭐",140,112);c.fillText("🎁",112,258);c.fillText("🎁",170,260);c.fillText("⛄",225,258);
+c.fillStyle="#fff";flocos.forEach(f=>{f.y+=(.3+f.r*.2)*forca;f.x+=Math.sin(f.y/25)*(forca*.5);if(f.y>280){f.y=0;f.x=Math.random()*280}c.beginPath();c.arc((f.x+280)%280,f.y,f.r,0,7);c.fill()});
+forca=Math.max(1,forca*.98);requestAnimationFrame(cena)}
+cena();
+let ac;
+function som(f,d=0){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+d;o.frequency.value=f;v.gain.setValueAtTime(.12,t);v.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+.4)}catch(e){}}
+const sinos=()=>[659,784,1047].forEach((f,i)=>som(f,i*.12));
+g.onclick=()=>{forca=9;sinos()};g.onkeydown=e=>{if(e.key=="Enter")g.onclick()};
+$("abrir").onclick=()=>{$("carta").hidden=!$("carta").hidden;forca=7;sinos()};
+
+const cach=cor=>`<path d="M84 118q36 20 72 0v16q-36 20-72 0z" fill="${cor}"/><path d="M135 130h20l6 48h-20z" fill="${cor}"/>`;
+const em=(e,x,y,s)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle">${e}</text>`;
+const pecas={
+"Na cabeça":{Cartola:'<path d="M92 55h56v8H92zM102 14h36v42h-36z" fill="#222"/><path d="M102 44h36v9h-36z" fill="#b3172f"/>',Gorro:'<path d="M90 60q15-55 75-35l-15 35z" fill="#c41e3a"/><path d="M86 54h68v13H86z" fill="#fff"/><circle cx="167" cy="27" r="10" fill="#fff"/>',Coroa:'<path d="M96 60V25l14 17 10-24 10 24 14-17v35z" fill="#ffd166"/>',Nada:''},
+"Olhar":{Carvão:'<circle cx="108" cy="80" r="5" fill="#222"/><circle cx="132" cy="80" r="5" fill="#222"/>',Óculos:'<path d="M96 72h20v15H96zM124 72h20v15h-20zM116 76h8v3h-8z" fill="#111"/>',Apaixonado:em('❤️',108,87,18)+em('❤️',132,87,18)},
+"Cachecol":{Vermelho:cach('#c41e3a'),Verde:cach('#14875a'),Roxo:cach('#8a3dbf'),Nada:''},
+"Na mão":{Presente:em('🎁',213,142,32),Coração:em('💖',213,142,32),Flor:em('🌹',213,142,32),Nada:''},
+"Amiguinho":{Pinguim:em('🐧',38,262,44),Gatinho:em('🐈',38,262,44),Cachorro:em('🐕',38,262,44),Ninguém:''}};
+const escolha={};
+for(const k in pecas)escolha[k]=Object.keys(pecas[k])[0];
+function boneco(){const p=k=>pecas[k][escolha[k]];
+$("boneco").innerHTML='<ellipse cx="120" cy="295" rx="170" ry="48" fill="#fff"/><path d="M70 160 25 125m15 12-2-18M170 160l43-32" stroke="#6b3f22" stroke-width="6" stroke-linecap="round"/><g fill="#f7fbff" stroke="#c4d6ee" stroke-width="2"><circle cx="120" cy="216" r="55"/><circle cx="120" cy="150" r="43"/><circle cx="120" cy="90" r="35"/></g><path d="M120 88l34 8-34 6z" fill="#f57c00"/><path d="M105 103q15 13 30 0" fill="none" stroke="#222" stroke-width="3"/><g fill="#222"><circle cx="120" cy="150" r="4"/><circle cx="120" cy="170" r="4"/><circle cx="120" cy="205" r="5"/></g>'+p("Cachecol")+p("Olhar")+p("Na cabeça")+p("Na mão")+p("Amiguinho");
+document.querySelectorAll("#opcoes button").forEach(b=>b.setAttribute("aria-pressed",escolha[b.dataset.k]==b.textContent))}
+for(const k in pecas){const t=document.createElement("p");t.textContent=k;$("opcoes").append(t);
+for(const o in pecas[k]){const b=document.createElement("button");b.textContent=o;b.dataset.k=k;b.onclick=()=>{escolha[k]=o;som(600);boneco()};$("opcoes").append(b)}}
+$("sortear").onclick=()=>{for(const k in pecas){const o=Object.keys(pecas[k]);escolha[k]=o[Math.floor(Math.random()*o.length)]}sinos();boneco()};
+boneco();
+
+const jg=$("entrega"),q=jg.getContext("2d"),cores=["#c41e3a","#14875a","#8a3dbf","#1f6fd1","#e0871b"];
+let torre,x,dir,fim;
+function reinicia(){torre=[{x:90,w:140}];x=0;dir=1;fim=false}
+function solta(){if(fim){reinicia();$("info").textContent="Capriche na mira ✨";return}
+const base=torre[torre.length-1],a=Math.max(x,base.x),b=Math.min(x+base.w,base.x+base.w);
+if(b-a<=0){fim=true;som(160);$("info").textContent=`Ops, caiu! Você empilhou ${torre.length-1}. Toque para tentar de novo.`;return}
+const perfeito=Math.abs(x-base.x)<6;torre.push(perfeito?{x:base.x,w:base.w}:{x:a,w:b-a});const n=torre.length-1;som(400+n*40);x=0;dir=1;
+if(n==12){sinos();fim=true;$("premio").hidden=false;setTimeout(()=>$("premio").scrollIntoView({behavior:"smooth",block:"center"}),300);$("info").textContent="Você acendeu a estrela! Faça um pedido 🌟"}else $("info").textContent=perfeito?`Perfeito! ${n} de 12 💖`:`${n} de 12 presentes`}
+jg.onpointerdown=solta;jg.onkeydown=e=>{if(e.key==" "||e.key=="Enter"){e.preventDefault();solta()}};
+function caixa(p,y,i){q.fillStyle=cores[i%5];q.fillRect(p.x,y,p.w,22);q.fillStyle="#ffd166";q.fillRect(p.x+p.w/2-4,y,8,22);q.fillRect(p.x,y,p.w,4)}
+function jogo(){q.fillStyle="#0d1b4c";q.fillRect(0,0,320,360);q.fillStyle="#fff";for(let i=0;i<30;i++)q.fillRect((i*97)%320,(i*53)%300,2,2);q.fillRect(0,346,320,14);
+torre.forEach((p,i)=>caixa(p,324-i*22,i));
+if(!fim){const w=torre[torre.length-1].w;x+=dir*(2+torre.length*.2);if(x<0||x+w>320){dir*=-1;x=Math.max(0,Math.min(320-w,x))}caixa({x,w},324-torre.length*22,torre.length)}
+q.textAlign="center";q.font="34px sans-serif";q.globalAlpha=torre.length>12?1:.3;q.fillText("🌟",160,34);q.globalAlpha=1;requestAnimationFrame(jogo)}
+reinicia();jogo();
+</script>
+</body>
+</html>
